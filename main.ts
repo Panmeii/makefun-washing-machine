@@ -46,6 +46,13 @@ function inspect(line) {
   if (!/lint filter|sock|spin|drum|rinse/i.test(line)) {
     violations.push("the joke never comes out of the machine itself");
   }
+  const head = [...line].slice(0, 60).join("");
+  if (!/lint filter|sock|spin|drum|rinse/i.test(head)) {
+    violations.push("no machine part in the first 60 characters: the laugh lands too late");
+  }
+  if (!/Consider us even\.$/.test(line)) {
+    violations.push("the punchline is not the last thing the reader hears");
+  }
   if (!/I keep the sock/.test(line)) {
     violations.push("the punchline never lands");
   }
